@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نظام التقارير المدرسية</title>
+<meta name="claude:search" content="أداة عربية لإنشاء التقارير المدرسية بحجم A4 من قوالب جاهزة (شواهد الأداء الوظيفي، الموجه الصحي، إداري، إشرافي، تعليمي، أنشطة، توجيه طلابي). تعبئة الحقول وإضافة صور الشواهد والتوقيعات، ثم الحفظ في المتصفح أو تنزيل PDF أو صورة. بتصميم أخضر هادئ، تشبه مولّدات تقارير المدارس.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
+<style>
+:root{--g:#0f6b5a;--g2:#e6f2ef;--gold:#b8892b;--bg:#f3f5f4;--ink:#1d2b28;--mut:#6b7c78;--line:#d6e0dd}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo','Sakkal Majalla',Tahoma,sans-serif;font-size:14px}
+button,input,select,textarea{font-family:inherit;font-size:13px}
+.top{background:var(--g);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top h1{font-size:18px;margin:0;font-weight:700}
+.top small{opacity:.8}
+.app{display:grid;grid-template-columns:380px 1fr;gap:14px;padding:14px;align-items:start}
+.side{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;position:sticky;top:8px;max-height:calc(100vh - 16px);display:flex;flex-direction:column}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;border:0;background:#fff;padding:11px;cursor:pointer;font-weight:600;color:var(--mut);border-bottom:3px solid transparent}
+.tabs button.on{color:var(--g);border-color:var(--g);background:var(--g2)}
+.panel{display:none;padding:12px;overflow:auto}
+.panel.on{display:block}
+#pTpl.on{display:flex;flex-direction:column;min-height:0}
+input[type=text],input[type=search],select,textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 11px;cursor:pointer;font-size:12px}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.cnt{font-size:12px;color:var(--mut);margin-bottom:6px}
+#tplList{overflow:auto;max-height:52vh;display:flex;flex-direction:column;gap:5px;padding-left:2px}
+.tpl{border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;background:#fff;text-align:right;line-height:1.5}
+.tpl:hover{border-color:var(--g)}
+.tpl.on{background:var(--g2);border-color:var(--g)}
+.tpl small{display:block;color:var(--mut);font-size:11px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;cursor:pointer;font-weight:600;color:var(--ink)}
+.btn:hover{border-color:var(--g);color:var(--g)}
+.btn.pri{background:var(--g);color:#fff;border-color:var(--g)}
+.btn.pri:hover{color:#fff;opacity:.92}
+.btn.dng{color:#b3261e}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px}
+.sec{font-size:12px;color:var(--mut);margin:12px 0 6px;font-weight:700}
+.row{display:flex;align-items:center;gap:8px;margin:7px 0;flex-wrap:wrap}
+.row label{min-width:78px;color:var(--mut)}
+.row input[type=color]{width:42px;height:30px;padding:0;border:1px solid var(--line);border-radius:6px;background:#fff}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:28px;height:28px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.stage{min-width:0;overflow:hidden}
+#wrap{transform-origin:top right;width:794px}
+.page{width:794px;min-height:1123px;background:#fff;padding:36px 44px 40px;box-shadow:0 2px 14px rgba(0,0,0,.12);position:relative;color:var(--tc,#111);font-family:var(--ff),'Cairo',Tahoma,sans-serif;font-size:var(--bs,15px);line-height:1.8;background-size:cover;background-position:center}
+.page .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:3px solid var(--g);padding-bottom:10px}
+.page .hdt{white-space:pre-wrap;font-weight:700;font-size:calc(var(--bs,15px) + 1px);line-height:1.75;min-width:240px;outline:none}
+.page .logo{width:150px;height:84px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px dashed #b9c8c4;border-radius:8px;color:#9bb;font-size:12px;overflow:hidden}
+.page .logo.has{border:0}
+.page .logo img{max-width:100%;max-height:100%}
+.page h1.ttl{font-size:var(--ts,22px);text-align:center;margin:18px 0 10px;color:var(--g);outline:none;font-weight:700;line-height:1.5}
+.page .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--g);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.page .meta div.c{padding:6px 8px;border-left:1px solid var(--g)}
+.page .meta div.c:last-child{border-left:0}
+.page .meta b{display:block;background:var(--g2);margin:-6px -8px 4px;padding:3px 8px;font-size:calc(var(--bs,15px) - 2px);color:var(--g)}
+.page .meta .v{min-height:26px;outline:none;white-space:pre-wrap}
+.page .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.page .box{border:1px solid var(--g);border-radius:8px;padding:0 0 8px;min-height:150px}
+.page .box h2,.page h2.eh{font-size:calc(var(--bs,15px) + 2px);margin:0;padding:4px 10px;background:var(--g);color:#fff;border-radius:7px 7px 0 0}
+.page .box .v{padding:6px 10px;white-space:pre-wrap;outline:none;min-height:110px}
+.page h2.eh{border-radius:7px;margin:16px 0 8px}
+.page .ev{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.page .fig{border:1px solid var(--line);border-radius:8px;padding:6px;position:relative;text-align:center}
+.page .fig img{width:100%;height:210px;object-fit:contain;background:#fafafa;border-radius:5px}
+.page .fig .cap{font-size:calc(var(--bs,15px) - 2px);min-height:24px;outline:none;margin-top:4px}
+.page .fig .x{position:absolute;top:8px;left:8px;background:#b3261e;color:#fff;border:0;border-radius:50%;width:24px;height:24px;cursor:pointer;line-height:1}
+.page .add{border:2px dashed #b9c8c4;border-radius:8px;min-height:120px;display:flex;align-items:center;justify-content:center;color:#7a8e89;cursor:pointer;text-align:center;padding:10px;grid-column:1/-1}
+.page .sigs{display:flex;justify-content:space-around;gap:20px;margin-top:34px;text-align:center}
+.page .sigs .s{min-width:200px}
+.page .sigs .r{font-weight:700;outline:none}
+.page .sigs .n{outline:none;margin-top:18px;color:var(--sc,#111)}
+.page .sigs .r,.page .sigs .n{white-space:pre-wrap}
+.page.cover{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:10px double var(--g);outline:3px solid var(--gold);outline-offset:-24px}
+.page.cover h1{font-size:40px;color:var(--g);margin:10px 0}
+.page.cover .sub{font-size:22px;margin:6px 0}
+.page.cover img.qr{width:150px;height:150px;margin-top:26px}
+.page table.ix{width:100%;border-collapse:collapse;margin-top:12px}
+.page table.ix th{background:var(--g);color:#fff;padding:6px}
+.page table.ix td{border:1px solid var(--line);padding:5px 8px}
+[data-ph]:empty::before{content:attr(data-ph);color:#a9b5b2}
+.exporting [data-ph]:empty::before{content:none}
+.exporting .noexp{display:none!important}
+.exporting .logo{border:0!important}
+.exporting .add{display:none!important}
+.exporting .page,.exporting{box-shadow:none}
+.foot{text-align:center;color:var(--mut);padding:18px 12px 26px;font-size:12px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1d2b28;color:#fff;padding:10px 16px;border-radius:10px;z-index:99;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
+.modal.on{display:flex}
+.mbox{background:#fff;border-radius:14px;width:min(560px,100%);max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+.mbox header{padding:12px 16px;background:var(--g);color:#fff;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.mbox header button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+.mbody{padding:14px;overflow:auto}
+.mfoot{padding:10px 14px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-start;flex-wrap:wrap}
+.li{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-bottom:6px}
+.li .t{flex:1;min-width:0}
+.li .t small{color:var(--mut);display:block}
+.li input[type=checkbox]{width:18px;height:18px}
+.hint{color:var(--mut);font-size:12px;margin:6px 0}
+@media(max-width:900px){.app{grid-template-columns:1fr;padding:8px}.side{position:static;max-height:none}#tplList{max-height:38vh}}
+</style>
+</head>
+<body>
+<div class="top"><h1>نظام التقارير المدرسية</h1><small>أنشئ تقريرك بحجم A4 · احفظه في متصفحك · نزّله PDF</small></div>
+<div class="app">
+<aside class="side">
+ <div class="tabs"><button id="tb1" class="on" data-p="pTpl">القوالب</button><button id="tb2" data-p="pTools">الأدوات والتنسيق</button></div>
+ <div class="panel on" id="pTpl">
+  <input type="search" id="q" placeholder="ابحثي بالعنوان أو التصنيف واختاري تقريراً جاهزاً...">
+  <div class="chips" id="chips"></div>
+  <div class="cnt" id="cnt"></div>
+  <div id="tplList"></div>
+ </div>
+ <div class="panel" id="pTools">
+  <div class="grid2">
+   <button class="btn pri" id="bSave">حفظ التقرير في المتصفح</button>
+   <button class="btn" id="bList">تقاريري المحفوظة</button>
+   <button class="btn" id="bNew">تقرير جديد</button>
+   <button class="btn" id="bClear">تفريغ</button>
+  </div>
+  <div class="sec">التصدير</div>
+  <div class="grid2">
+   <button class="btn pri" id="bPdf">تنزيل PDF (للطباعة)</button>
+   <button class="btn" id="bImg">حفظ كصورة</button>
+   <button class="btn" id="bCopy">نسخ التقرير كنص</button>
+   <button class="btn" id="bMulti">إنشاء عدة تقارير</button>
+   <button class="btn" id="bExp">تصدير نسخة احتياطية JSON</button>
+   <button class="btn" id="bImp">استيراد نسخة</button>
+   <button class="btn" id="bQr">إنشاء باركود الشاهد</button>
+   <button class="btn" id="bFolder">إضافة صور من مجلد الشواهد</button>
+  </div>
+  <button class="btn pri" id="bMerged" style="width:100%">تصدير ملف الأداء الوظيفي المدمج (غلاف + باركود + الأوراق PDF)</button>
+  <div class="sec">المدرسة والتوقيعات</div>
+  <div class="row"><label>نوع المدرسة</label><label><input type="radio" name="g" value="m"> بنين</label><label><input type="radio" name="g" value="f"> بنات</label></div>
+  <div class="hint">ترويسة الصفحة (تعدّل مباشرة في التقرير وتُحفظ كقيمة افتراضية)</div>
+  <div class="row"><label>المسمى ١</label><input type="text" id="s1r"></div>
+  <div class="row"><label>الاسم ١</label><input type="text" id="s1n"></div>
+  <div class="row"><label>المسمى ٢</label><input type="text" id="s2r"></div>
+  <div class="row"><label>الاسم ٢</label><input type="text" id="s2n"></div>
+  <div class="sec">الشكل</div>
+  <div class="row"><label>نوع الخط</label><select id="ff"></select></div>
+  <div class="row"><label>حجم العنوان</label><div class="stepper"><button data-s="ts" data-d="-1">−</button><b id="tsv"></b><button data-s="ts" data-d="1">+</button></div></div>
+  <div class="row"><label>حجم الشرح</label><div class="stepper"><button data-s="bs" data-d="-1">−</button><b id="bsv"></b><button data-s="bs" data-d="1">+</button></div></div>
+  <div class="row"><label>لون النص</label><input type="color" id="tc"><label style="min-width:0">لون التوقيعات</label><input type="color" id="sc"></div>
+  <div class="row"><button class="btn" id="bLogo">تغيير الشعار</button><button class="btn dng" id="bLogoX">حذف الشعار</button><button class="btn" id="bBg">خلفية الصفحة</button><button class="btn dng" id="bBgX">حذف الخلفية</button></div>
+  <div class="hint">الشعار الافتراضي فارغ: ارفعي شعار مدرستك أو شعاراً تملكين حقوقه. عند تنزيل PDF على جهاز لا يحوي خط «Sakkal Majalla» يُستبدل بخط قريب.</div>
+ </div>
+</aside>
+<main class="stage"><div id="wrap"><div id="host"></div></div></main>
+</div>
+<div class="foot">جميع الحقوق محفوظة © منصة أوراق التعليمية</div>
+<input type="file" id="fImg" accept="image/*" multiple hidden>
+<input type="file" id="fLogo" accept="image/*" hidden>
+<input type="file" id="fBg" accept="image/*" hidden>
+<input type="file" id="fDir" accept="image/*" webkitdirectory multiple hidden>
+<input type="file" id="fJson" accept=".json,application/json" hidden>
+<div class="modal" id="modal"><div class="mbox"><header><span id="mT"></span><button id="mX" aria-label="إغلاق">×</button></header><div class="mbody" id="mB"></div><div class="mfoot" id="mF"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- المصطلحات حسب نوع المدرسة ---------- */
+const GEN={
+ m:{S:'الطلاب',s:'الطالب',lS:'للطلاب',T:'المعلمين',t:'المعلم',lT:'للمعلمين',lt:'للمعلم',P:'مدير المدرسة',C:'الموجه الطلابي',V:'وكيل المدرسة',fam:'أولياء الأمور'},
+ f:{S:'الطالبات',s:'الطالبة',lS:'للطالبات',T:'المعلمات',t:'المعلمة',lT:'للمعلمات',lt:'للمعلمة',P:'مديرة المدرسة',C:'الموجهة الطلابية',V:'وكيلة المدرسة',fam:'أولياء الأمور'}
+};
+const tok=(s,g)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>GEN[g][k]||m);
+
+/* ---------- القوالب ---------- */
+const CATS=[
+{id:'perf',name:'شواهد الأداء الوظيفي',a:'{T}',list:[
+ 'شاهد: أداء الواجبات الوظيفية','شاهد: التفاعل مع المجتمع المهني','شاهد: التفاعل مع أولياء الأمور','شاهد: التنويع في استراتيجيات التدريس','شاهد: تحسين نتائج المتعلمين','شاهد: إعداد وتنفيذ خطة التعلم','شاهد: توظيف تقنيات ووسائل التعلم المناسبة','شاهد: تهيئة بيئة تعليمية','شاهد: الإدارة الصفية','شاهد: تحليل نتائج المتعلمين وتشخيص مستواهم','شاهد: تنويع أساليب التقويم',
+ 'شاهد {C}: تنفيذ البرامج الإرشادية','شاهد {C}: دراسة الحالات الفردية','شاهد {C}: التعاون مع الأسرة والمجتمع','شاهد {C}: رعاية الموهوبين والمتفوقين','شاهد {C}: الوقاية من المشكلات السلوكية',
+ 'شاهد {V}: متابعة سير العملية التعليمية','شاهد {V}: متابعة الانضباط المدرسي','شاهد {V}: دعم المعلمين ومتابعة أدائهم',
+ 'شاهد {P}: التخطيط والتطوير المدرسي','شاهد {P}: تنمية المجتمع المهني','شاهد {P}: الشراكة مع الأسرة والمجتمع','شاهد {P}: تحقيق أهداف الخطة التشغيلية']},
+{id:'health',name:'الموجه الصحي',a:'{S}',list:[
+ 'برنامج الهواء النقي','التوعية بسرطان الثدي','اليوم العالمي للسكري','اليوم العالمي لغسل اليدين','الصحة الفموية والعناية بالأسنان','التغذية الصحية السليمة','الفحص الدوري للنظر','التوعية بالسمنة وأضرارها','الإسعافات الأولية','التطعيمات المدرسية','مكافحة التدخين','النظافة الشخصية','اليوم العالمي للصحة','الصحة النفسية والنوم الكافي','النشاط البدني والمشي','سلامة الغذاء في المقصف المدرسي','الوقاية من القمل','الوقاية من أمراض الموسم والإنفلونزا','التوعية بأضرار المشروبات الغازية','الصحة الرقمية وسلامة النظر من الأجهزة']},
+{id:'admin',name:'إداري',a:'{T}',list:[
+ 'اجتماع مجلس المدرسة','لقاء أولياء الأمور','الاجتماع الدوري للهيئة التعليمية','الجولة الإشرافية الإدارية','المناوبة اليومية','متابعة الحضور والانضباط','الطابور الصباحي','تجربة الإخلاء والأمن والسلامة','إدارة الاختبارات','تسليم الجداول المدرسية','استلام وتوزيع الكتب','حفل استقبال العام الدراسي','التقرير الختامي للفصل الدراسي','تقرير الصيانة والمرافق المدرسية','اجتماع لجنة التميز المدرسي','متابعة الخطة التشغيلية','تنفيذ مبادرة مدرسية','حفل تكريم','متابعة منصة مدرستي','تقرير لجنة التوجيه والإرشاد','تقرير الشراكة المجتمعية','تقرير التهيئة للعودة للمدرسة']},
+{id:'sup',name:'إشرافي',a:'{T}',list:[
+ 'زيارة صفية','تبادل الزيارات بين {T}','درس تطبيقي','ورشة عمل تدريبية','لقاء تربوي','اجتماع المجتمع المهني','دراسة الدرس','متابعة الدفاتر والتحضير','تحليل نتائج الاختبارات الوطنية نافس','تحليل نتائج الاختبارات','الخطة العلاجية','الخطة الإثرائية','التقويم المدرسي الذاتي','التغذية الراجعة للمعلمين','برنامج تأهيل المعلمين الجدد','دورة تدريبية','نشر ثقافة الجودة','بحث إجرائي','تقرير متابعة الأداء الوظيفي','تقرير الاحتياجات التدريبية']},
+{id:'edu',name:'تعليمي',a:'{S}',list:[
+ 'حصة تطبيقية','استراتيجية التعلم النشط','استراتيجية التعلم التعاوني','التعلم باللعب','أسبوع القراءة','يوم اللغة العربية','مبادرة الخط العربي','برنامج تعزيز الإملاء','أولمبياد الرياضيات','المعرض العلمي','ساعة البرمجة','مسابقة تعليمية','تفعيل التعلم الإلكتروني عبر منصة مدرستي','توظيف الذكاء الاصطناعي في التعليم','تعلّم STEM','تنمية مهارات التفكير','استراتيجية حل المشكلات','ركن التعلم الذاتي','برنامج تعزيز مهارات القراءة والكتابة','برنامج التدريب على اختبارات نافس','تفعيل الحصص الإثرائية','الواجبات المنزلية المتنوعة']},
+{id:'act',name:'أنشطة',a:'{S}',list:[
+ 'اليوم الوطني','يوم التأسيس','يوم العلم','اليوم الرياضي','الإذاعة المدرسية','حفل التخرج','تكريم المتفوقين','رحلة مدرسية','يوم المعلم','اليوم العالمي للغة العربية','يوم الطفل','اليوم العالمي للتطوع','مسابقة حفظ القرآن الكريم','معرض الفنون التشكيلية','الأسبوع التوعوي','يوم الأم','أسبوع الموهبة والإبداع','يوم المهنة','حفل ختام الأنشطة','النشاط الكشفي','يوم الصحة المدرسية','فعالية رمضانية']},
+{id:'coun',name:'توجيه طلابي',a:'{S}',list:[
+ 'خطة التوجيه والإرشاد','دراسة حالة','برنامج التهيئة للصف الأول','متابعة المتأخرين والغائبين','برنامج مكافحة التنمر','تعديل السلوك','رعاية المتفوقين','رعاية المتعثرين دراسياً','التواصل مع الأسرة','برنامج الانتقال بين المراحل','برنامج التعامل مع قلق الاختبار','التوجيه المهني','الإرشاد الجمعي','دعم {S} ذوي الاحتياجات الخاصة','برنامج الأمن الفكري','تعزيز المواطنة والانتماء','الأمان الرقمي','حقوق الطفل','برنامج تعزيز الثقة بالنفس','حصر الحالات الفردية']}
+];
+const TPL=[];let tid=0;
+CATS.forEach(c=>c.list.forEach(t=>TPL.push({id:++tid,cat:c.id,catName:c.name,title:t,a:c.a})));
+function objectivesFor(t,g){
+ const title=tok(t.title,g),aud=tok(t.a,g);
+ const a={perf:[`توثيق ما تم تنفيذه في «${title}» بشواهد واضحة.`,`ربط الشاهد بمؤشرات الأداء الوظيفي ومعايير الجودة.`,`قياس الأثر وتحسين الممارسة المهنية.`],
+  health:[`رفع وعي ${aud} بموضوع «${title}».`,`ترسيخ السلوكيات الصحية السليمة داخل المدرسة وخارجها.`,`إشراك الأسرة في تعزيز الصحة العامة.`],
+  admin:[`تنفيذ «${title}» وفق الخطة التشغيلية للمدرسة.`,`ضمان انتظام سير العمل وجودة الأداء الإداري.`,`توثيق الإجراءات والنتائج والتوصيات.`],
+  sup:[`تطبيق «${title}» لتطوير الممارسات المهنية لدى ${aud}.`,`رصد جوانب القوة وفرص التحسين وتقديم التغذية الراجعة.`,`متابعة أثر التنفيذ على مستوى المتعلمين.`],
+  edu:[`تعزيز تعلّم ${aud} من خلال «${title}».`,`تنمية المهارات والمعارف المستهدفة بأساليب متنوعة.`,`قياس مدى تحقق أهداف التعلم.`],
+  act:[`تنفيذ فعالية «${title}» بمشاركة ${aud}.`,`تنمية روح الانتماء والمشاركة والإبداع.`,`توثيق الفعالية وقياس رضا المشاركين.`],
+  coun:[`دعم ${aud} نفسياً وتربوياً وسلوكياً من خلال «${title}».`,`الوقاية من المشكلات والتدخل المبكر عند الحاجة.`,`تعزيز التواصل بين المدرسة والأسرة.`]}[t.cat];
+ return a.map(x=>'• '+x).join('\n');
+}
+
+/* ---------- الحالة ---------- */
+const FONTS=['Sakkal Majalla','Cairo','Tajawal','Amiri','Noto Naskh Arabic','Tahoma'];
+const KEY='awraq_reports_v1',DKEY='awraq_draft_v1';
+let G='f',R=null,dirty=false,curCat='all',curTpl=0;
+const uid=()=>'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const defRoles=g=>[g==='f'?'مُعدّة التقرير':'معد التقرير',GEN[g].P];
+function blank(prev,g){
+ const p=prev||{};g=g||p.g||G;
+ const roles=defRoles(g);
+ return {id:uid(),g,tpl:0,cat:'',title:'',date:'',aud:'',place:'',count:'',obj:'',sum:'',imgs:[],
+  header:p.header||'المملكة العربية السعودية\nوزارة التعليم\nالإدارة العامة للتعليم بمنطقة ...\nاسم المدرسة',
+  s1r:(p.s1r&&p.g===g)?p.s1r:roles[0],s1n:p.s1n||'',s2r:(p.s2r&&p.g===g)?p.s2r:roles[1],s2n:p.s2n||'',
+  font:p.font||'Sakkal Majalla',ts:p.ts||22,bs:p.bs||15,tc:p.tc||'#111111',sc:p.sc||'#111111',logo:p.logo||'',bg:p.bg||'',ts_:Date.now()};
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600);}
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+let lsWarn=false;
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){if(!lsWarn){lsWarn=true;toast('تعذّر الحفظ في المتصفح (قد تكون المساحة ممتلئة). استخدمي التصدير الاحتياطي JSON.')}return false}}
+const saved=()=>lsGet(KEY,[]);
+let sdT;function scheduleDraft(){clearTimeout(sdT);sdT=setTimeout(()=>lsSet(DKEY,R),700)}
+
+/* ---------- بناء الصفحة ---------- */
+function applyStyle(p,r){
+ p.style.setProperty('--ff',`'${r.font}'`);p.style.setProperty('--ts',r.ts+'px');p.style.setProperty('--bs',r.bs+'px');
+ p.style.setProperty('--tc',r.tc);p.style.setProperty('--sc',r.sc);
+ p.style.backgroundImage=r.bg?`url("${r.bg}")`:'none';
+}
+function fieldHTML(cls,f,ph,edit){return `<div class="${cls}" data-f="${f}" data-ph="${ph}"${edit?' contenteditable="true"':''}></div>`}
+function buildPage(r,edit){
+ const g=r.g;
+ const p=document.createElement('div');p.className='page';
+ p.innerHTML=
+ `<div class="hd">${fieldHTML('hdt','header','الترويسة',edit)}<div class="logo${r.logo?' has':''}" data-logo="1">${r.logo?`<img alt="" src="${r.logo}">`:(edit?'<span class="noexp">اضغطي لإضافة الشعار</span>':'')}</div></div>`+
+ `<h1 class="ttl" data-f="title" data-ph="عنوان التقرير..."${edit?' contenteditable="true"':''}></h1>`+
+ `<div class="meta">
+   <div class="c"><b>تاريخ التنفيذ</b>${fieldHTML('v','date','اليوم / التاريخ',edit)}</div>
+   <div class="c"><b>الفئة المستهدفة</b>${fieldHTML('v','aud',g==='f'?'الطالبات / المعلمات':'الطلاب / المعلمون',edit)}</div>
+   <div class="c"><b>مكان التنفيذ</b>${fieldHTML('v','place','المدرسة',edit)}</div>
+   <div class="c"><b>عدد المستفيدين</b>${fieldHTML('v','count','العدد',edit)}</div></div>`+
+ `<div class="two"><div class="box"><h2>أهداف البرنامج</h2>${fieldHTML('v','obj','اكتبي أهداف البرنامج هنا...',edit)}</div>
+   <div class="box"><h2>ملخص التنفيذ</h2>${fieldHTML('v','sum','اكتبي ملخص التنفيذ والتوصيات هنا...',edit)}</div></div>`+
+ `<h2 class="eh">الشواهد المصورة</h2><div class="ev" data-ev="1"></div>`+
+ `<div class="sigs"><div class="s">${fieldHTML('r','s1r','المسمى',edit)}${fieldHTML('n','s1n','الاسم',edit)}</div><div class="s">${fieldHTML('r','s2r','المسمى',edit)}${fieldHTML('n','s2n','الاسم',edit)}</div></div>`;
+ p.querySelectorAll('[data-f]').forEach(el=>{el.textContent=r[el.dataset.f]||''});
+ applyStyle(p,r);renderEv(p,r,edit);
+ return p;
+}
+function renderEv(p,r,edit){
+ const ev=p.querySelector('[data-ev]');ev.innerHTML='';
+ r.imgs.forEach((im,i)=>{
+  const f=document.createElement('div');f.className='fig';
+  f.innerHTML=`<img alt=""><div class="cap" data-ph="تعليق على الصورة"${edit?' contenteditable="true"':''}></div>`+(edit?'<button class="x noexp" title="حذف">×</button>':'');
+  f.querySelector('img').src=im.src;f.querySelector('.cap').textContent=im.cap||'';
+  f.querySelector('.cap').dataset.i=i;
+  if(edit)f.querySelector('.x').onclick=()=>{r.imgs.splice(i,1);dirty=true;renderEv(p,r,true);scheduleDraft();fit()};
+  ev.appendChild(f);
+ });
+ if(edit&&!r.imgs.length||edit){
+  const a=document.createElement('div');a.className='add noexp';a.innerHTML='<div>اضغطي هنا لإضافة صور الشواهد<br><small>يمكنك كتابة تعليق أسفل كل صورة بعد إضافتها.</small></div>';
+  a.onclick=()=>$('#fImg').click();ev.appendChild(a);
+ }
+}
+function mount(){
+ const host=$('#host');host.innerHTML='';
+ const p=buildPage(R,true);p.id='page';host.appendChild(p);
+ p.addEventListener('input',e=>{
+  const c=e.target.closest('.cap');
+  if(c){R.imgs[+c.dataset.i].cap=c.innerText.replace(/\n$/,'')}
+  else{const f=e.target.closest('[data-f]');if(f)R[f.dataset.f]=f.innerText.replace(/\n$/,'')}
+  dirty=true;scheduleDraft();syncTools();
+ });
+ p.addEventListener('paste',e=>{if(e.target.closest('[contenteditable]')){e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData('text');document.execCommand('insertText',false,t)}});
+ p.addEventListener('click',e=>{if(e.target.closest('[data-logo]'))$('#fLogo').click()});
+ new ResizeObserver(fit).observe(p);
+ syncTools();fit();
+}
+function fit(){
+ const st=document.querySelector('.stage'),w=$('#wrap'),p=$('#page');if(!p)return;
+ const s=Math.min(1,(st.clientWidth-4)/794);
+ w.style.transform=`scale(${s})`;
+ w.style.marginLeft=(st.clientWidth-794*s)+'px';
+ st.style.height=(p.offsetHeight*s+6)+'px';
+}
+window.addEventListener('resize',fit);
+
+/* ---------- القوالب والبحث ---------- */
+function drawChips(){
+ const c=$('#chips');c.innerHTML='';
+ [{id:'all',name:'الكل'}].concat(CATS).forEach(x=>{
+  const b=document.createElement('button');b.className='chip'+(curCat===x.id?' on':'');b.textContent=x.name;
+  b.onclick=()=>{curCat=x.id;drawChips();drawList()};c.appendChild(b);
+ });
+}
+function filtered(){
+ const q=$('#q').value.trim();
+ return TPL.filter(t=>(curCat==='all'||t.cat===curCat)&&(!q||(tok(t.title,G)+' '+t.catName).includes(q)));
+}
+function drawList(){
+ const L=$('#tplList');L.innerHTML='';const f=filtered();
+ $('#cnt').textContent=f.length+' قالباً · من أصل '+TPL.length;
+ f.forEach(t=>{
+  const b=document.createElement('button');b.className='tpl'+(curTpl===t.id?' on':'');
+  b.innerHTML=`${esc(tok(t.title,G))}<small>${esc(t.catName)}</small>`;
+  b.onclick=()=>useTpl(t);L.appendChild(b);
+ });
+}
+function applyTpl(r,t){
+ const g=r.g;r.tpl=t.id;r.cat=t.cat;r.title=tok(t.title,g);r.obj=objectivesFor(t,g);r.aud=tok(t.a,g);r.place='المدرسة';r.sum='';
+}
+function useTpl(t){
+ if(dirty&&!confirm('سيتم استبدال التقرير الحالي بالقالب المختار. هل تريدين المتابعة؟'))return;
+ R=blank(R,G);applyTpl(R,t);curTpl=t.id;dirty=false;mount();drawList();lsSet(DKEY,R);
+ if(window.innerWidth<=900)document.querySelector('.stage').scrollIntoView({behavior:'smooth'});
+}
+$('#q').oninput=drawList;
+
+/* ---------- الأدوات ---------- */
+function syncTools(){
+ $('#s1r').value=R.s1r;$('#s1n').value=R.s1n;$('#s2r').value=R.s2r;$('#s2n').value=R.s2n;
+ $('#ff').value=R.font;$('#tsv').textContent=R.ts;$('#bsv').textContent=R.bs;$('#tc').value=R.tc;$('#sc').value=R.sc;
+ document.querySelectorAll('input[name=g]').forEach(r=>r.checked=(r.value===R.g));
+}
+function liveRefresh(){const p=$('#page');applyStyle(p,R);p.querySelectorAll('[data-f]').forEach(el=>{if(document.activeElement!==el)el.textContent=R[el.dataset.f]||''});scheduleDraft();dirty=true;fit()}
+[['s1r'],['s1n'],['s2r'],['s2n']].forEach(([k])=>$('#'+k).oninput=e=>{R[k]=e.target.value;liveRefresh()});
+const ffs=$('#ff');FONTS.forEach(f=>{const o=document.createElement('option');o.value=f;o.textContent=f;ffs.appendChild(o)});
+ffs.onchange=()=>{R.font=ffs.value;liveRefresh()};
+$('#tc').oninput=e=>{R.tc=e.target.value;liveRefresh()};
+$('#sc').oninput=e=>{R.sc=e.target.value;liveRefresh()};
+document.querySelectorAll('.stepper button').forEach(b=>b.onclick=()=>{
+ const k=b.dataset.s,d=+b.dataset.d;R[k]=Math.max(10,Math.min(40,R[k]+d));$('#'+k+'v').textContent=R[k];liveRefresh();
+});
+document.querySelectorAll('input[name=g]').forEach(r=>r.onchange=()=>{
+ const old=G;G=r.value;if(old===G)return;
+ const t=TPL.find(x=>x.id===R.tpl);
+ const oldRoles=defRoles(old);
+ R.g=G;
+ if(R.s1r===oldRoles[0])R.s1r=defRoles(G)[0];
+ if(R.s2r===oldRoles[1])R.s2r=defRoles(G)[1];
+ if(t&&!dirtyContent()){applyTpl(R,t)}
+ lsSet('awraq_g',G);mount();drawList();
+});
+function dirtyContent(){return !!(R.sum||R.date||R.count||R.imgs.length)}
+$('#tabs,.tabs').addEventListener&&document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('on',x.id===b.dataset.p));
+});
+
+/* ---------- الصور ---------- */
+function readImg(file,max,q){
+ return new Promise((res,rej)=>{
+  const fr=new FileReader();
+  fr.onerror=rej;
+  fr.onload=()=>{
+   const im=new Image();im.onerror=rej;
+   im.onload=()=>{
+    const s=Math.min(1,max/Math.max(im.width,im.height));
+    const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    res(c.toDataURL('image/jpeg',q));
+   };
+   im.src=fr.result;
+  };
+  fr.readAsDataURL(file);
+ });
+}
+async function addImages(files){
+ let n=0;
+ for(const f of files){if(!/^image\//.test(f.type))continue;
+  try{const src=await readImg(f,1000,.78);R.imgs.push({src,cap:''});n++}catch(e){}}
+ if(n){dirty=true;renderEv($('#page'),R,true);scheduleDraft();fit();toast('تمت إضافة '+n+' صورة')}
+}
+$('#fImg').onchange=e=>{addImages([...e.target.files]);e.target.value=''};
+$('#bFolder').onclick=()=>$('#fDir').click();
+$('#fDir').onchange=async e=>{
+ const fs=[...e.target.files].filter(f=>/^image\//.test(f.type));
+ for(const f of fs){try{const src=await readImg(f,1000,.78);R.imgs.push({src,cap:f.name.replace(/\.[^.]+$/,'')})}catch(_){}}
+ dirty=true;renderEv($('#page'),R,true);scheduleDraft();fit();toast('تمت إضافة '+fs.length+' صورة من المجلد');e.target.value='';
+};
+$('#bLogo').onclick=()=>$('#fLogo').click();
+$('#fLogo').onchange=async e=>{const f=e.target.files[0];if(f){R.logo=await readImg(f,400,.9);dirty=true;mount()}e.target.value=''};
+$('#bLogoX').onclick=()=>{R.logo='';mount()};
+$('#bBg').onclick=()=>$('#fBg').click();
+$('#fBg').onchange=async e=>{const f=e.target.files[0];if(f){R.bg=await readImg(f,1000,.8);dirty=true;liveRefresh()}e.target.value=''};
+$('#bBgX').onclick=()=>{R.bg='';liveRefresh()};
+
+/* ---------- المودال ---------- */
+function modal(title,body,foot){
+ $('#mT').textContent=title;const b=$('#mB'),f=$('#mF');b.innerHTML='';f.innerHTML='';
+ if(typeof body==='string')b.innerHTML=body;else b.appendChild(body);
+ (foot||[]).forEach(x=>{const e=document.createElement('button');e.className='btn'+(x.pri?' pri':'');e.textContent=x.t;e.onclick=x.fn;f.appendChild(e)});
+ $('#modal').classList.add('on');
+}
+const closeM=()=>$('#modal').classList.remove('on');
+$('#mX').onclick=closeM;$('#modal').onclick=e=>{if(e.target.id==='modal')closeM()};
+
+/* ---------- الحفظ والتقارير المحفوظة ---------- */
+function saveCur(){
+ if(!R.title.trim()){toast('اكتبي عنواناً للتقرير أولاً');return}
+ const all=saved();const i=all.findIndex(x=>x.id===R.id);R.ts_=Date.now();
+ if(i>=0)all[i]=R;else all.unshift(R);
+ if(lsSet(KEY,all)){dirty=false;toast('تم حفظ التقرير في المتصفح')}
+}
+$('#bSave').onclick=saveCur;
+function listModal(){
+ const all=saved();const w=document.createElement('div');
+ if(!all.length)w.innerHTML='<p class="hint">لا توجد تقارير محفوظة بعد.</p>';
+ all.forEach(r=>{
+  const d=document.createElement('div');d.className='li';
+  d.innerHTML=`<div class="t">${esc(r.title||'بدون عنوان')}<small>${esc(r.cat?(CATS.find(c=>c.id===r.cat)||{}).name||'':'')} · ${new Date(r.ts_||Date.now()).toLocaleDateString('ar-SA')}</small></div>`;
+  const o=document.createElement('button');o.className='btn';o.textContent='فتح';o.onclick=()=>{R=JSON.parse(JSON.stringify(r));G=R.g;curTpl=R.tpl;dirty=false;mount();drawList();closeM()};
+  const x=document.createElement('button');x.className='btn dng';x.textContent='حذف';x.onclick=()=>{if(confirm('حذف هذا التقرير نهائياً؟')){lsSet(KEY,saved().filter(z=>z.id!==r.id));listModal()}};
+  d.append(o,x);w.appendChild(d);
+ });
+ modal('تقاريري المحفوظة ('+all.length+')',w,[{t:'إغلاق',fn:closeM}]);
+}
+$('#bList').onclick=listModal;
+$('#bNew').onclick=()=>{if(dirty&&!confirm('سيتم تجاهل التغييرات غير المحفوظة. متابعة؟'))return;R=blank(R,G);curTpl=0;dirty=false;mount();drawList()};
+$('#bClear').onclick=()=>{if(!confirm('تفريغ حقول التقرير الحالي؟'))return;const k=blank(R,G);k.id=R.id;R=k;curTpl=0;mount();drawList()};
+
+/* ---------- نسخة احتياطية ---------- */
+function browserSave(name,blob){
+ const u=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=u;a.download=name;a.style.display='none';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(u),60000);
+}
+let DL;
+async function getDL(){if(DL!==undefined)return DL;try{DL=(window.claude&&window.claude.use)?await window.claude.use('downloads'):null}catch(e){DL=null}return DL}
+async function saveFile(name,blob){
+ const d=await getDL();
+ try{if(d)await d.save({filename:name,data:blob});else browserSave(name,blob);toast('تم تجهيز الملف: '+name);return true}
+ catch(e){toast(e&&e.code==='declined'?'تم إلغاء الحفظ':'تعذّر حفظ الملف');return false}
+}
+$('#bExp').onclick=()=>{const all=saved();if(R.title.trim()&&!all.some(x=>x.id===R.id))all.unshift(R);
+ saveFile('نسخة-احتياطية-التقارير.json',new Blob([JSON.stringify({v:1,reports:all})],{type:'application/json'}))};
+$('#bImp').onclick=()=>$('#fJson').click();
+$('#fJson').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ const fr=new FileReader();fr.onload=()=>{try{const j=JSON.parse(fr.result);const inc=(j.reports||[]).filter(x=>x&&x.id);
+  const all=saved();inc.forEach(x=>{const i=all.findIndex(z=>z.id===x.id);if(i>=0)all[i]=x;else all.push(x)});
+  lsSet(KEY,all);toast('تم استيراد '+inc.length+' تقرير')}catch(_){toast('الملف غير صالح')}};fr.readAsText(f)};
+$('#bCopy').onclick=async()=>{
+ const t=[R.header,'',R.title,'','تاريخ التنفيذ: '+R.date,'الفئة المستهدفة: '+R.aud,'مكان التنفيذ: '+R.place,'عدد المستفيدين: '+R.count,'','أهداف البرنامج:',R.obj,'','ملخص التنفيذ:',R.sum,'',R.s1r+': '+R.s1n,R.s2r+': '+R.s2n].join('\n');
+ try{await navigator.clipboard.writeText(t);toast('تم نسخ التقرير كنص')}catch(e){toast('تعذّر النسخ في هذا العرض')}
+};
+
+/* ---------- التصدير: صورة و PDF ---------- */
+async function shoot(r,builder){
+ const box=document.createElement('div');box.className='exporting';
+ box.style.cssText='position:fixed;left:-12000px;top:0;width:794px;direction:rtl';
+ const p=builder?builder(r):buildPage(r,false);box.appendChild(p);document.body.appendChild(box);
+ try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+  await new Promise(r=>setTimeout(r,120));
+  return await html2canvas(p,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false});
+ }finally{box.remove()}
+}
+function addCanvas(pdf,cv,first){
+ const W=210,H=297,ph=Math.round(cv.width*H/W);let y=0,n=0;
+ while(y<cv.height-4||n===0){
+  const h=Math.min(ph,cv.height-y);
+  const c=document.createElement('canvas');c.width=cv.width;c.height=h;
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,h);x.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
+  if(!(first&&n===0))pdf.addPage();
+  pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,W,H*h/ph);
+  y+=ph;n++;
+ }
+}
+function needLibs(){if(typeof html2canvas==='undefined'||!(window.jspdf&&window.jspdf.jsPDF)){toast('لم تُحمَّل مكتبات التصدير. تحققي من الاتصال بالإنترنت.');return false}return true}
+const fname=s=>(s||'تقرير').replace(/[^؀-ۿA-Za-z0-9 _.-]/g,'').trim().slice(0,60)||'تقرير';
+$('#bPdf').onclick=async()=>{
+ if(!needLibs())return;toast('جارٍ تجهيز PDF...');
+ try{const cv=await shoot(R);const pdf=new window.jspdf.jsPDF('p','mm','a4');addCanvas(pdf,cv,true);
+  await saveFile(fname(R.title)+'.pdf',pdf.output('blob'))}catch(e){toast('تعذّر إنشاء PDF')}
+};
+$('#bImg').onclick=async()=>{
+ if(!needLibs())return;toast('جارٍ تجهيز الصورة...');
+ try{const cv=await shoot(R);const b=await new Promise(r=>cv.toBlob(r,'image/png'));await saveFile(fname(R.title)+'.png',b)}catch(e){toast('تعذّر إنشاء الصورة')}
+};
+
+/* ---------- إنشاء عدة تقارير ---------- */
+$('#bMulti').onclick=()=>{
+ const w=document.createElement('div');
+ w.innerHTML='<p class="hint">اختاري القوالب المطلوبة، وسيُنشأ لكل قالب تقرير محفوظ بنفس الترويسة والتوقيعات والتنسيق الحالي، ثم تكملين تعبئتها من «تقاريري المحفوظة».</p><input type="search" id="mq" placeholder="بحث..."><div id="ml" style="margin-top:8px"></div>';
+ const sel=new Set();
+ const draw=()=>{const q=$('#mq').value.trim();const l=$('#ml');l.innerHTML='';
+  TPL.filter(t=>!q||(tok(t.title,G)+t.catName).includes(q)).forEach(t=>{
+   const d=document.createElement('label');d.className='li';
+   d.innerHTML=`<input type="checkbox" ${sel.has(t.id)?'checked':''}><span class="t">${esc(tok(t.title,G))}<small>${esc(t.catName)}</small></span>`;
+   d.querySelector('input').onchange=e=>{e.target.checked?sel.add(t.id):sel.delete(t.id);cn.textContent='إنشاء ('+sel.size+')'};
+   l.appendChild(d)})};
+ let cn;
+ modal('إنشاء عدة تقارير',w,[{t:'إنشاء (0)',pri:true,fn:()=>{
+  if(!sel.size){toast('اختاري قالباً واحداً على الأقل');return}
+  const all=saved();[...sel].forEach(id=>{const t=TPL.find(x=>x.id===id);const r=blank(R,G);applyTpl(r,t);all.unshift(r)});
+  if(lsSet(KEY,all)){toast('تم إنشاء '+sel.size+' تقرير');listModal()}}},{t:'إلغاء',fn:closeM}]);
+ cn=$('#mF').firstChild;$('#mq').oninput=draw;draw();
+};
+
+/* ---------- باركود الشاهد ---------- */
+function qrURL(text,cell){
+ const q=qrcode(0,'M');
+ if(qrcode.stringToBytesFuncs&&qrcode.stringToBytesFuncs['UTF-8'])qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
+ q.addData(text);q.make();return q.createDataURL(cell||6,4);
+}
+$('#bQr').onclick=()=>{
+ if(typeof qrcode==='undefined'){toast('لم تُحمَّل مكتبة الباركود');return}
+ const w=document.createElement('div');
+ w.innerHTML='<p class="hint">ألصقي رابط الشاهد (Drive أو موقع أو فيديو) وسيُضاف باركود يفتحه عند المسح ضمن الشواهد المصورة.</p><input type="text" id="qu" placeholder="https://..." dir="ltr"><div style="text-align:center;margin-top:10px"><img id="qi" alt="" style="width:170px;height:170px;display:none"></div>';
+ modal('إنشاء باركود الشاهد',w,[{t:'إضافة للتقرير',pri:true,fn:()=>{
+  const v=$('#qu').value.trim();if(!v){toast('اكتبي الرابط أولاً');return}
+  R.imgs.push({src:qrURL(v,8),cap:'امسحي الباركود لعرض الشاهد'});dirty=true;renderEv($('#page'),R,true);scheduleDraft();fit();closeM();toast('أُضيف الباركود')}},{t:'إلغاء',fn:closeM}]);
+ $('#qu').oninput=e=>{const v=e.target.value.trim(),i=$('#qi');if(v){try{i.src=qrURL(v,6);i.style.display='inline-block'}catch(_){i.style.display='none'}}else i.style.display='none'};
+};
+
+/* ---------- الملف المدمج ---------- */
+$('#bMerged').onclick=()=>{
+ const all=saved().filter(r=>r.cat==='perf');
+ const w=document.createElement('div');
+ if(!all.length){w.innerHTML='<p class="hint">لا توجد تقارير محفوظة ضمن «شواهد الأداء الوظيفي». اختاري قالباً من هذا التصنيف، عبّئيه ثم احفظيه، وكرّري ذلك لكل بند، ثم عودي هنا.</p>';modal('الملف المدمج',w,[{t:'إغلاق',fn:closeM}]);return}
+ w.innerHTML='<div class="row"><label>اسم صاحب الملف</label><input type="text" id="mo"></div><div class="row"><label>المدرسة</label><input type="text" id="ms"></div><div class="row"><label>العام الدراسي</label><input type="text" id="my" placeholder="1448هـ"></div><div class="row"><label>رابط الملف (للباركود)</label><input type="text" id="mu" dir="ltr" placeholder="اختياري"></div><div class="sec">اختاري الأوراق ورتّبيها بحسب الظهور:</div><div id="mlist"></div>';
+ const sel=new Set(all.map(r=>r.id));
+ const ls=w.querySelector('#mlist');
+ all.forEach(r=>{const d=document.createElement('label');d.className='li';d.innerHTML=`<input type="checkbox" checked><span class="t">${esc(r.title)}</span>`;
+  d.querySelector('input').onchange=e=>{e.target.checked?sel.add(r.id):sel.delete(r.id)};ls.appendChild(d)});
+ modal('تصدير ملف الأداء الوظيفي المدمج',w,[{t:'تصدير PDF',pri:true,fn:async()=>{
+  if(!needLibs())return;
+  const chosen=all.filter(r=>sel.has(r.id));if(!chosen.length){toast('اختاري ورقة واحدة على الأقل');return}
+  const info={o:$('#mo').value,s:$('#ms').value,y:$('#my').value,u:$('#mu').value.trim()};
+  closeM();toast('جارٍ تجهيز الملف المدمج... قد يستغرق دقيقة');
+  try{
+   const base=chosen[0];const pdf=new window.jspdf.jsPDF('p','mm','a4');
+   let cv=await shoot(base,r=>coverPage(r,info));addCanvas(pdf,cv,true);
+   cv=await shoot(base,r=>indexPage(r,chosen));addCanvas(pdf,cv,false);
+   for(const r of chosen){cv=await shoot(r);addCanvas(pdf,cv,false)}
+   await saveFile('ملف-الأداء-الوظيفي-المدمج.pdf',pdf.output('blob'));
+  }catch(e){toast('تعذّر إنشاء الملف المدمج')}
+ }},{t:'إغلاق',fn:closeM}]);
+};
+function coverPage(r,i){
+ const p=document.createElement('div');p.className='page cover';
+ p.innerHTML=`<div class="hdt" style="text-align:center;white-space:pre-wrap">${esc(r.header)}</div>${r.logo?`<img alt="" src="${r.logo}" style="max-width:200px;max-height:110px;margin-top:16px">`:''}<h1>ملف الأداء الوظيفي</h1><div class="sub">${esc(i.o)}</div><div class="sub">${esc(i.s)}</div><div class="sub">${esc(i.y)}</div>`+(i.u&&typeof qrcode!=='undefined'?`<img class="qr" alt="" src="${qrURL(i.u,8)}">`:'');
+ applyStyle(p,r);return p;
+}
+function indexPage(r,list){
+ const p=document.createElement('div');p.className='page';
+ p.innerHTML='<h1 class="ttl">فهرس الشواهد</h1><table class="ix"><tr><th style="width:50px">م</th><th>الشاهد</th><th style="width:90px">الورقة</th></tr>'+list.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.title)}</td><td>${i+3}</td></tr>`).join('')+'</table>';
+ applyStyle(p,r);return p;
+}
+
+/* ---------- البدء ---------- */
+G=lsGet('awraq_g','f');
+const d=lsGet(DKEY,null);
+R=(d&&d.id)?d:blank(null,G);G=R.g||G;
+if(!R.imgs)R.imgs=[];
+mount();drawChips();drawList();
+})();
+</script>
+</body>
+</html>
